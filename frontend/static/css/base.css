@@ -1,0 +1,95 @@
+:root {
+  --side-menu-width: 220px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f3f4f6;
+  padding: 20px 20px 20px calc(var(--side-menu-width) + 20px);
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #fff;
+  background: #1f2937;
+  border: none;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #2563eb;
+}
+
+.btn.secondary {
+  background: #4b5563;
+}
+
+input,
+select {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--side-menu-width);
+  height: 100vh;
+  background-color: #f4f4f9;
+  border-right: 1px solid #ddd;
+  padding: 15px 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.side-menu ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.side-menu a {
+  display: block;
+  color: #333;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-left: 4px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.side-menu a:hover,
+.side-menu a.active {
+  background-color: #e2e2e9;
+  color: #000;
+  border-left-color: #007bff;
+}
+
+.side-menu a.active {
+  font-weight: 600;
+}

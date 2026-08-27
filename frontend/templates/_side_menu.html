@@ -1,0 +1,13 @@
+<nav class="side-menu" aria-label="Навигация">
+  <ul>
+    <li>
+      <a href="/actions" class="{% if request.url.path.startswith('/actions') %}active{% endif %}">Действия</a>
+    </li>
+    <li>
+      <a href="/receipt" class="{% if request.url.path.startswith('/receipt') %}active{% endif %}">Оприход</a>
+    </li>
+    <li>
+      <a href="/warehouse" class="{% if request.url.path.startswith('/warehouse') %}active{% endif %}">Неназнач</a>
+    </li>
+  </ul>
+</nav>

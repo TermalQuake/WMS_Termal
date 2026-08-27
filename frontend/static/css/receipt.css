@@ -1,0 +1,154 @@
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  margin-bottom: 12px;
+}
+
+input,
+select {
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.msg-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.msg {
+  padding: 10px;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #166534;
+  margin: 0;
+  flex: 1 1 240px;
+}
+
+.warehouse-row,
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.warehouse-row select,
+.warehouse-row input,
+.form-row select,
+.form-row input {
+  flex: 1 1 180px;
+  min-width: 160px;
+  margin: 0;
+}
+
+.warehouse-row .btn,
+.form-row .btn {
+  flex: 0 0 auto;
+}
+
+.hint-text {
+  color: #6b7280;
+  margin: 0 0 8px;
+}
+
+.piece-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.row-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  position: relative;
+  background: #fafafa;
+}
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.field-row label {
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.field-row input,
+.field-row select {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.calc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px;
+  background: #eff6ff;
+  border-radius: 8px;
+}
+
+.calc-box {
+  font-size: 14px;
+  color: #1e3a8a;
+}
+
+.calc-box strong {
+  font-size: 16px;
+}
+
+.line-actions {
+  margin-top: 8px;
+}
+
+.suggestions {
+  position: relative;
+  max-height: 180px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.suggestions.hidden {
+  display: none;
+}
+
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.suggestion-item:hover {
+  background: #eff6ff;
+}
+
+.row-card-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.right-fields {
+  display: flex;
+  flex-direction: column;
+}

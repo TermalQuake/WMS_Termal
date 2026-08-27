@@ -1,0 +1,30 @@
+.top {
+  max-width: 1200px;
+  margin: 0 auto 12px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+table {
+  margin-top: 8px;
+}
+
+th,
+td {
+  vertical-align: top;
+}
+
+form.inline {
+  display: flex;
+  gap: 8px;
+}
+
+.title-center {
+  text-align: center;
+}

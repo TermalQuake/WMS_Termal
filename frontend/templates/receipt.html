@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оприход</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/receipt.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <a class="btn" href="/">На главную страницу</a>
+      <h2>Оприход</h2>
+      {% if message %}
+        <div class="msg-block">
+          <div class="msg">{{ message }}</div>
+          {% if success_link == "actions" %}
+            <a class="btn primary" href="/actions">К списку заказов</a>
+          {% elif success_link == "warehouse" %}
+            <a class="btn primary" href="/warehouse">К остаткам</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3>Склады (БД)</h3>
+      <p>Текущие:</p>
+      {% if warehouses %}
+      <form id="warehouse-delete-form" method="post" action="/warehouses/delete" class="warehouse-row">
+        <select name="warehouse_id" id="warehouse-delete-select">
+          {% for wh in warehouses %}
+          <option value="{{ wh.id }}">{{ wh.name }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit">Удалить</button>
+      </form>
+      {% else %}
+      <p class="hint-text">Складов пока нет.</p>
+      {% endif %}
+      <form method="post" action="/warehouses/add" class="warehouse-row">
+        <input type="text" name="name" placeholder="Новый склад" required />
+        <button class="btn" type="submit">Добавить склад</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Тип 1: Товар с фуры</h3>
+      <form method="post" action="/receipt/fura" enctype="multipart/form-data">
+        <select name="warehouse_id" required>
+          <option value="">Выбрать склад</option>
+          {% for wh in warehouses %}<option value="{{ wh.id }}">{{ wh.name }}</option>{% endfor %}
+        </select>
+        <input id="fura-product-name" type="text" name="product_name" placeholder="Название товара" required />
+        <input id="fura-article" type="text" name="article" placeholder="Артикул (опц.)" />
+        <input id="fura-barcode" type="text" name="barcode" placeholder="Баркод (опц.)" />
+        <input id="fura-supplier-article" type="text" name="supplier_article" placeholder="Арт. поставщика (опц.)" />
+        <input type="number" min="1" name="expected_bags" placeholder="Кол-во мешков" required />
+        <input type="file" name="xlsx_file" accept=".xlsx" required />
+        <button class="btn primary" type="submit">Загрузить сканы мешков</button>
+      </form>
+      <p>Сверка: по количеству и названию. При полном совпадении товар идет в "оприходованный, но не назначенный". Поля подставляются автоматически, если найдено совпадение в БД карточек.</p>
+    </div>
+
+    <div class="card">
+      <h3>Разорвать мешок (дозаполнение по КИЗ)</h3>
+      <form method="post" action="/receipt/fura/break">
+        <select name="receipt_id" required>
+          <option value="">Выбрать незавершенный приход</option>
+          {% for r in pending_fura %}
+          <option value="{{ r.id }}">#{{ r.id }} {{ r.product_name }} ({{ r.scanned_bags }}/{{ r.expected_bags }})</option>
+          {% endfor %}
+        </select>
+        <input type="text" name="kiz_code" placeholder="КИЗ" required />
+        <button class="btn" type="submit">Разорвать мешок</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Тип 2: Покупной (шт. товар)</h3>
+      <form id="piece-order-form" method="post" action="/receipt/piece/bulk">
+        <div class="form-row">
+          <select name="warehouse_id" required>
+            <option value="">Выбрать склад</option>
+            {% for wh in warehouses %}<option value="{{ wh.id }}">{{ wh.name }}</option>{% endfor %}
+          </select>
+          <input type="text" name="supplier" placeholder="Поставщик" required />
+          <input type="text" name="legal_entity" placeholder="Юр. лицо (заглушка)" required />
+        </div>
+        <input id="piece-lines-json" type="hidden" name="lines_json" />
+        <div id="piece-lines" class="piece-lines"></div>
+        <button class="btn" type="button" id="add-piece-line">Добавить товар</button>
+        <button class="btn primary" type="submit">Создать заказ</button>
+      </form>
+    </div>
+  </div>
+  <script src="/static/js/receipt.js"></script>
+  {% include "_side_menu.html" %}
+</body>
+</html>

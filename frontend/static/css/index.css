@@ -1,0 +1,16 @@
+.card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 16px;
+  background: #2563eb;
+}

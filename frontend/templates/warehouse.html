@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Управление остатками</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/warehouse.css" />
+</head>
+<body>
+  <div class="top">
+    <a class="btn" href="/">На главную страницу</a>
+    <a class="btn primary" href="/receipt">Оприход</a>
+  </div>
+  <div class="card">
+    <h2 class="title-center">Список товаров (оприходованный, но не назначенный)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Артикул</th>
+          <th>Баркод</th>
+          <th>Название</th>
+          <th>Арт. поставщика</th>
+          <th>Количество</th>
+          <th>Юр. лицо</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.article or "-" }}</td>
+            <td>{{ item.barcode or "-" }}</td>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.supplier_article or "-" }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>
+              {% if item.legal_entity %}
+                {{ item.legal_entity }}
+              {% else %}
+                <form class="inline" action="/inventory/assign-legal" method="post">
+                  <input type="hidden" name="item_id" value="{{ item.id }}" />
+                  <input type="text" name="legal_entity" placeholder="Напр. ООО Ромашка" required />
+                  <button class="btn primary" type="submit">Назначить</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6">Пока нет данных.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_side_menu.html" %}
+</body>
+</html>

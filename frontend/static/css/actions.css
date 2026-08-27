@@ -1,0 +1,78 @@
+.card {
+  max-width: 1000px;
+  margin: 0 auto 12px auto;
+}
+
+ul {
+  margin: 8px 0;
+}
+
+.flash-message {
+  background: #dcfce7;
+  color: #166534;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.hint-text {
+  color: #6b7280;
+  margin-top: 0;
+}
+
+.orders-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.order-item {
+  margin-bottom: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.order-item summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.order-item summary:hover {
+  background: #eff6ff;
+}
+
+.order-meta {
+  font-weight: 400;
+  color: #4b5563;
+  margin-left: 8px;
+}
+
+.order-body {
+  padding: 12px 14px;
+}
+
+.order-body th,
+.order-body td {
+  padding: 8px;
+}
+
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.text-right-bold {
+  text-align: right;
+  font-weight: 600;
+}
+
+.font-semibold {
+  font-weight: 600;
+}

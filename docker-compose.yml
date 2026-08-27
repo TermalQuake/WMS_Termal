@@ -1,0 +1,11 @@
+services:
+  wms-api:
+    build:
+      context: ./backend
+    container_name: wms-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./frontend:/frontend
+    restart: unless-stopped

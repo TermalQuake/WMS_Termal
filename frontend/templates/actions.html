@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Действия</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/actions.css" />
+</head>
+<body>
+  <div class="card">
+    <a class="btn" href="/">На главную страницу</a>
+    <h2>Развилка Действия</h2>
+    {% if message %}
+      <p class="flash-message">{{ message }}</p>
+    {% endif %}
+    <ul>
+      <li>Список всех заказов (рабочий список ниже)</li>
+      <li>Список всех ТЗ (заглушка)</li>
+      <li>БД КИЗ (просмотр последних записей)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Завести карточку (импорт товаров МП из .xlsx/.csv)</h3>
+    <form action="/actions/catalog/import" method="post" enctype="multipart/form-data">
+      <label>Маркетплейс:</label>
+      <select name="marketplace" required>
+        <option value="ozon">Ozon</option>
+        <option value="wb">WB</option>
+      </select>
+      <label>Файл:</label>
+      <input type="file" name="xlsx_file" accept=".xlsx,.csv,text/csv" required />
+      <button class="btn" type="submit">Загрузить</button>
+    </form>
+    <p>Поддержка Ozon CSV и WB/Ozon XLSX. Ключевые поля: Артикул, Barcode, Название товара, Размер.</p>
+  </div>
+
+  <div class="card">
+    <h3>Список всех заказов</h3>
+    <p class="hint-text">Нажмите на заказ, чтобы открыть состав позиций.</p>
+    <ul class="orders-list">
+      {% for entry in orders_view %}
+      <li class="order-item">
+        <details>
+          <summary>
+            Заказ #{{ entry.order.id }}
+            <span class="badge">всего {{ entry.total_bags }} меш.</span>
+            <span class="order-meta">
+              — {{ entry.positions_count }} поз.
+              — склад: {{ entry.order.warehouse.name if entry.order.warehouse else "-" }}
+              — поставщик: {{ entry.order.supplier or "-" }}
+              — {{ entry.order.legal_entity }}
+              — {{ entry.order.created_at.strftime("%d.%m.%Y %H:%M") if entry.order.created_at else "" }}
+            </span>
+          </summary>
+          <div class="order-body">
+            {% if entry.order.items %}
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Артикул</th>
+                  <th>Название</th>
+                  <th>Размер</th>
+                  <th>Баркод</th>
+                  <th>Шт/мешок</th>
+                  <th>Мешков</th>
+                  <th>Всего шт</th>
+                  <th>Кратность</th>
+                  <th>Комплектов</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in entry.order.items %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>{{ item.product.mp_article if item.product else "-" }}</td>
+                  <td>{{ item.product.name if item.product else "-" }}</td>
+                  <td>{{ item.size or "-" }}</td>
+                  <td>{{ item.product.barcode if item.product else "-" }}</td>
+                  <td>{{ item.pieces_per_bag or "-" }}</td>
+                  <td>{{ item.bags_count }}</td>
+                  <td>{{ item.total_pieces if item.total_pieces is not none else "-" }}</td>
+                  <td>{{ item.multiplicity or 1 }}</td>
+                  <td>{{ item.kits_count if item.kits_count is not none else "-" }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="6" class="text-right-bold">Итого мешков:</td>
+                  <td class="font-semibold">{{ entry.total_bags }}</td>
+                  <td colspan="2"></td>
+                </tr>
+              </tfoot>
+            </table>
+            {% else %}
+            <p>В заказе нет позиций.</p>
+            {% endif %}
+          </div>
+        </details>
+      </li>
+      {% else %}
+      <li>Пока нет заказов.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>БД КИЗ (последние 30)</h3>
+    <ul>
+      {% for kz in kiz_list %}
+      <li>{{ kz.code }} ({{ kz.status }})</li>
+      {% else %}
+      <li>Пока пусто.</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% include "_side_menu.html" %}
+</body>
+</html>

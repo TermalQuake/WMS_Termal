@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WMS Терминал</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/index.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Начальная страница</h1>
+    <p>WMS терминал: прием, управление остатками, карточки товаров и базовые рабочие сценарии.</p>
+    <div class="actions">
+      <a class="btn" href="/actions">Действия</a>
+      <a class="btn secondary" href="/receipt">Оприход</a>
+      <a class="btn secondary" href="/warehouse">Не назначеный товар</a>
+    </div>
+  </div>
+  {% include "_side_menu.html" %}
+</body>
+</html>
